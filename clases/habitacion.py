@@ -1,7 +1,10 @@
 class Habitacion:
-    def __init__(self, numero: int, tipo: str, precio: float):
-        self.numero = numero
-        self.tipo = tipo
+    def __init__(
+        self, id: str, numero_habitacion: int, tipo_habitacion: str, precio: float
+    ):
+        self.id = id
+        self.numero = numero_habitacion
+        self.tipo = tipo_habitacion
         self.precio = precio
         self.__disponible = True
 
@@ -25,5 +28,5 @@ class Habitacion:
         return dias * self.precio
 
     def __str__(self) -> str:
-        estado = "disponible" if self.esta_disponible() else "no disponible"
-        return f"Hab. {self.numero} ({self.tipo}): ${self.precio} - {estado}"
+        disponibilidad = "Disponible" if self.__disponible else "Ocupada"
+        return f"ID: {self.id} - Habitación {self.numero} - Tipo: {self.tipo} - Precio: ${self.precio:.2f} - {disponibilidad}"
